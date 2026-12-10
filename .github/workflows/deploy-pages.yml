@@ -30,6 +30,7 @@ jobs:
           test -s index.html
           test -s site-config.js
           test -s style.css
+          test -s notebook-sync-privacy.html
           for image in             "assets/イラスト128.1.png"             "assets/イラスト128.2.png"             "assets/イラスト128.3.png"             "assets/characters/kishi.png"             "assets/characters/hi-ra-.png"             "assets/characters/sennshi.png"; do
             test -s "$image" || { echo "::error::Missing or empty: $image"; exit 1; }
           done
@@ -37,7 +38,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site
-          cp index.html site-config.js style.css _site/
+          cp index.html site-config.js style.css notebook-sync-privacy.html _site/
           cp -R assets _site/
           touch _site/.nojekyll
       - name: Configure Pages
