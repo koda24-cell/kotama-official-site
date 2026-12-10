@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Kotama Notebook Syncのプライバシーポリシー</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="content" id="main-content">
+    <p><a href="./">コタマのぼうけん公式サイト</a></p>
+    <h1>Kotama Notebook Syncのプライバシーポリシー</h1>
+    <p>Kotama Notebook Syncは、個人制作プロジェクト「コタマのぼうけん」の運営者が、公開済みの開発資料を専用のGoogleドキュメントへ同期するためのアプリです。運営者はその文書をGemini Notebookのソースとして利用できます。</p>
+
+    <h2>アクセスするデータと利用目的</h2>
+    <p>Google OAuthの同意画面では、Googleドキュメントの読み取りと編集の権限を求めます。付与される権限はアカウント内のGoogleドキュメント全体に及びます。同期処理は運営者が指定した専用文書のタイトルと同期用マーカーを確認し、管理区間を更新してから本文を読み戻して照合します。</p>
+
+    <h2>保存先と共有</h2>
+    <p>OAuthの更新トークン、クライアント情報、対象文書のIDは、非公開GitHubリポジトリのActions Secretsに登録し、同期時の認証と対象文書の指定に使用します。専用文書の本文は同期の実行中に処理し、実行ログには出力しません。Google APIから得たデータを販売したり、広告に使用したりしません。Google APIから得た情報の使用と転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google APIサービスのユーザーデータポリシー</a>の制限付き使用要件に従います。</p>
+
+    <h2>連携の停止と削除</h2>
+    <p>連携を止めるには、運営者がGitHub Actionsの同期設定を無効にし、<a href="https://myaccount.google.com/connections">Googleアカウントの接続管理</a>でアプリのアクセスを取り消します。不要になった認証情報と文書IDはActions Secretsから削除できます。同期した文書とNotebookのソースは、運営者がそれぞれのGoogleサービスで管理します。</p>
+
+    <h2>お問い合わせ</h2>
+    <p>データの取り扱いについては、Googleの同意画面に表示されるユーザーサポートメールへお問い合わせください。</p>
+  </main>
+</body>
+</html>
