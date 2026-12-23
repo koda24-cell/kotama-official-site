@@ -1,0 +1,44 @@
+name: Validate official site (no deploy)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate required files and credit links without deployment
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          required = ['index.html','credits.html','site-config.js','style.css','notebook-sync-privacy.html',
+                      'assets/イラスト128.1.png','assets/イラスト128.2.png','assets/イラスト128.3.png',
+                      'assets/characters/kishi.png','assets/characters/hi-ra-.png','assets/characters/sennshi.png']
+          for name in required:
+              assert Path(name).is_file() and Path(name).stat().st_size, name
+          text = Path('credits.html').read_text(encoding='utf-8')
+          home = Path('index.html').read_text(encoding='utf-8')
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag=='a': self.hrefs.append(dict(attrs).get('href',''))
+          links=Links();links.feed(text)
+          tracks=[href for href in links.hrefs if href.startswith('https://opentracks.com/') and '/bgm/detail/' in href]
+          assert len(tracks)==len(set(tracks))==16
+          assert 'Sunny day shopping' in text and '生成BGM4曲' in text and '生成ツール名は特定不可' in text
+          assert not re.search(r'Meshy',text,re.I)
+          assert all(token in text for token in ['効果音ラボ','稿屋 隆','Make a field Music','ilodolly','Poly Haven','ambientCG','Wikimedia Commons','DotGothic16','Three.js'])
+          landing=Links();landing.feed(home)
+          assert landing.hrefs.count('./credits.html')==1
+          print('Official site: required files, 16 unique BGM links, separate generated credits, providers and footer PASS; no deploy.')
+          PY
